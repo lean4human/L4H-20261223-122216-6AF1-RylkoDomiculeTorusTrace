@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2n X 2n",
+      "id": "side",
+      "lean_fragment": "Fin (2 * n) × Fin (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "king's graph",
+      "id": "moves",
+      "lean_fragment": "def rylkoStep",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "toroidal grid",
+      "id": "wrap",
+      "lean_fragment": "(r + 1) % w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of them counts as a separate piece",
+      "id": "parallel",
+      "lean_fragment": "Finset (Fin w × Fin w × Fin 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "perfect matchings",
+      "id": "coverage",
+      "lean_fragment": "∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of domicule tilings",
+      "id": "count",
+      "lean_fragment": "Nat.card {E : Finset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R(w, c, f, t)",
+      "id": "row",
+      "lean_fragment": "def rylkoRow",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "bittest(f, c)",
+      "id": "incoming",
+      "lean_fragment": "if j ∈ F then 0 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c == 0 && !bittest(f, w-1)",
+      "id": "seam",
+      "lean_fragment": "e.2.val = 0 ∧ rylkoStep w e.1.val e.2 = j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(c+d) % w",
+      "id": "next",
+      "lean_fragment": "e.2.val ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "!bittest(t, j)",
+      "id": "outgoing",
+      "lean_fragment": "if j ∈ T then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A[f+1, v[i]+1]++",
+      "id": "weight",
+      "lean_fragment": "Nat.card {R : Finset (Fin w × Fin 4) // rylkoRow F T R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "trace(M_{2n}^(2n))",
+      "id": "power",
+      "lean_fragment": "Matrix.trace ((rylkoTransfer (2 * n)) ^ (2 * n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0a8ee7a30dfc71948e9a5ad327a6b636b1f1b92e",
+  "reading": {
+    "en": {
+      "contribution": "This identity relates an unordered global matching to a count by row states. It requires the wrap in both directions and all multiplicities on the smallest positive board.",
+      "credit": "Dawid Ryłko states the trace identity and gives a row transfer program. His notes report computational checks of the periodic formula.",
+      "motivation": "A row can send pieces across a seam in several ways that occupy the same target columns. The matrix must remember how many ways there are.",
+      "statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nFor $w=2n$, index a matrix $M_w$ by subsets of the columns. For entry $(F,T)$, cells of $F$ are already covered from the preceding row and cannot be used again. Choose horizontal edges in the current row or edges to the next row, using the same four directions and periodic columns. Each remaining cell of the current row must be covered once, and the next row must be hit once at each column of $T$ and nowhere else. Count the possible edge sets, including multiplicities of available edges.\n\nFor every $n\\ge 0$, $a(n)=\\operatorname{tr}(M_{2n}^{2n})$. At size zero the only state is the empty subset and the zeroth power is the identity.",
+      "title": "A row transfer identity for domicule tilings on a torus"
+    },
+    "zh": {
+      "contribution": "这个恒等式把整张棋盘的无序匹配与按行统计的方案联系起来，要求正确处理两个方向的周期边界和最小非空棋盘上的重边。",
+      "credit": "Dawid Ryłko 给出迹公式和行转移程序，并在笔记中报告了对周期边界公式的计算检验。",
+      "motivation": "即使下一行被占用的列相同，跨过行边界的拼块安排也可能不同。矩阵元需要保留这些安排的重数。",
+      "statement": "把带标号的 $2n\\times 2n$ 方格的两对对边分别粘合。从每个格子分别向右、左下、正下、右下各取一条无向边，坐标按 $2n$ 取模。即使端点相同，不同位置或方向产生的边仍分别保留。选取若干条边，使每个格子恰好属于一条选中的边，就得到一种双格铺法。两条对角线允许交叉。记铺法数为 $a(n)$，空棋盘约定 $a(0)=1$。\n\n令 $w=2n$，用列的子集作为矩阵 $M_w$ 的行列指标。对于矩阵元 $(F,T)$，本行中列号属于 $F$ 的格子已经被上一行覆盖，不能再使用。按照上述四个方向及列的周期边界，选取本行内的水平边或通往下一行的边，使本行其余格子恰被覆盖一次，下一行恰好在 $T$ 中的各列被覆盖一次，其余列不被覆盖。矩阵元为满足条件的边集数，重边分别计数。\n\n对每个 $n\\ge 0$，都有 $a(n)=\\operatorname{tr}(M_{2n}^{2n})$。当 $n=0$ 时只有空集这一个状态，零次幂为单位矩阵。",
+      "title": "环面双格铺法的行转移矩阵恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-122216-6AF1-RylkoDomiculeTorusTrace",
+  "review_scope": {
+    "boundary_cases": "In each row, a label specifies a column and direction. A horizontal label covers its start and end columns in the same row. A downward label covers its start in the current row and one target in the next. Incoming columns must have zero new incidences, and outgoing columns must receive exactly one each. The empty subset is the only state at width zero.",
+    "correspondence": {
+      "conclusion": "The trace of the matrix raised to the number of rows equals the count of tilings.",
+      "correspondence": "An edge is labelled by its start row, start column and one of four directions. Codes zero through three mean right, down left, down and down right. Each undirected adjacency occurs once for sides at least four. On side two the labels distinguish the two horizontal, two vertical and four diagonal incidences. A finite set of labels removes order, and the unique incidence condition covers each cell once. In each row, a label specifies a column and direction. A horizontal label covers its start and end columns in the same row. A downward label covers its start in the current row and one target in the next. Incoming columns must have zero new incidences, and outgoing columns must receive exactly one each. The empty subset is the only state at width zero.",
+      "definitions": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+      "hypotheses": "At each nonnegative size, rows and columns of the matrix are subsets of the column set of the board.",
+      "reviewer": "site-review-8mM4Z2oWibGpRrlVagxwLQwtpZhHMxpYzJcMzmUZrxI",
+      "scope": "In each row, a label specifies a column and direction. A horizontal label covers its start and end columns in the same row. A downward label covers its start in the current row and one target in the next. Incoming columns must have zero new incidences, and outgoing columns must receive exactly one each. The empty subset is the only state at width zero.",
+      "source_statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nFor $w=2n$, index a matrix $M_w$ by subsets of the columns. For entry $(F,T)$, cells of $F$ are already covered from the preceding row and cannot be used again. Choose horizontal edges in the current row or edges to the next row, using the same four directions and periodic columns. Each remaining cell of the current row must be covered once, and the next row must be hit once at each column of $T$ and nowhere else. Count the possible edge sets, including multiplicities of available edges.\n\nFor every $n\\ge 0$, $a(n)=\\operatorname{tr}(M_{2n}^{2n})$. At size zero the only state is the empty subset and the zeroth power is the identity."
+    },
+    "dependencies": "Finite edge sets, modular coordinates, cardinalities, matrix powers and trace, real logarithms, exponentials and limits as applicable.",
+    "domains": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+    "nonvacuity": "There is one empty edge set at size zero. At every positive even side one may pair columns zero and one, two and three, and so on in each row. These edges also fit the free board.",
+    "preparer": "site-publication-0a8ee7a30dfc71948e9a5ad327a6b636b1f1b92e",
+    "reviewer": "site-review-8mM4Z2oWibGpRrlVagxwLQwtpZhHMxpYzJcMzmUZrxI",
+    "source_sha256": "bdacf429663f39617b88315de2bbd83378e6cfd9c99066c37d0e229ad946f5c0",
+    "target_digest": "bbddc1a2bbf32ba2d032a16b73f9e3c83c2eb700c76b80d33d21b665c90dc6d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dawid Ryłko"
+    ],
+    "locator": "OEIS A401670, revision nine, lines five and six, the first formula on line nine and the row transition program on lines twelve through fifteen.",
+    "path": "README.md",
+    "prior_credit": "Dawid Ryłko states the trace identity and gives a row transfer program. His notes report computational checks of the periodic formula.",
+    "revision": "0a8ee7a30dfc71948e9a5ad327a6b636b1f1b92e",
+    "sha256": "bdacf429663f39617b88315de2bbd83378e6cfd9c99066c37d0e229ad946f5c0"
+  },
+  "source_digest": "bdacf429663f39617b88315de2bbd83378e6cfd9c99066c37d0e229ad946f5c0",
+  "sources": {
+    "README.md": {
+      "sha256": "bdacf429663f39617b88315de2bbd83378e6cfd9c99066c37d0e229ad946f5c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef rylkoStep (w j : ℕ) (d : Fin 4) : ℕ :=\n  if d.val = 0 then (j + 1) % w\n  else if d.val = 1 then (j + w - 1) % w\n  else if d.val = 2 then j\n  else (j + 1) % w\n\ndef rylkoIncident {w : ℕ} (e : Fin w × Fin w × Fin 4) (i j : Fin w) : Prop :=\n  let r := e.1.val\n  let c := e.2.1.val\n  let d := e.2.2\n  (i.val = r ∧ j.val = c) ∨\n    (i.val = (if d.val = 0 then r else (r + 1) % w) ∧ j.val = rylkoStep w c d)\n\ndef rylkoTiling (w : ℕ) (E : Finset (Fin w × Fin w × Fin 4)) : Prop :=\n  ∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j\n\nnoncomputable def rylkoTorus (n : ℕ) : ℕ :=\n  Nat.card {E : Finset (Fin (2 * n) × Fin (2 * n) × Fin 4) // rylkoTiling (2 * n) E}\n\ndef rylkoRow {w : ℕ} (F T : Finset (Fin w)) (R : Finset (Fin w × Fin 4)) : Prop :=\n  (∀ j : Fin w,\n    Nat.card {e : Fin w × Fin 4 // e ∈ R ∧\n      (e.1 = j ∨ (e.2.val = 0 ∧ rylkoStep w e.1.val e.2 = j.val))} =\n      if j ∈ F then 0 else 1) ∧\n  (∀ j : Fin w,\n    Nat.card {e : Fin w × Fin 4 // e ∈ R ∧ e.2.val ≠ 0 ∧\n      rylkoStep w e.1.val e.2 = j.val} = if j ∈ T then 1 else 0)\n\nnoncomputable def rylkoTransfer (w : ℕ) : Matrix (Finset (Fin w)) (Finset (Fin w)) ℕ :=\n  fun F T => Nat.card {R : Finset (Fin w × Fin 4) // rylkoRow F T R}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, rylkoTorus n = Matrix.trace ((rylkoTransfer (2 * n)) ^ (2 * n))\n",
+    "state": "preparing",
+    "target_digest": "bbddc1a2bbf32ba2d032a16b73f9e3c83c2eb700c76b80d33d21b665c90dc6d9"
+  },
+  "target_id": "proposition"
+}
