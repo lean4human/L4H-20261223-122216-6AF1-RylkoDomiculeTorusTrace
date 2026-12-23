@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-122216-6AF1-RylkoDomiculeTorusTrace",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "bbddc1a2bbf32ba2d032a16b73f9e3c83c2eb700c76b80d33d21b665c90dc6d9",
+      "source": {
+        "revision": "0a8ee7a30dfc71948e9a5ad327a6b636b1f1b92e",
+        "path": "README.md",
+        "sha256": "bdacf429663f39617b88315de2bbd83378e6cfd9c99066c37d0e229ad946f5c0",
+        "authors": [
+          "Dawid Ryłko"
+        ],
+        "locator": "OEIS A401670, revision nine, lines five and six, the first formula on line nine and the row transition program on lines twelve through fifteen.",
+        "prior_credit": "Dawid Ryłko states the trace identity and gives a row transfer program. His notes report computational checks of the periodic formula."
+      },
+      "reading": {
+        "en": {
+          "statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nFor $w=2n$, index a matrix $M_w$ by subsets of the columns. For entry $(F,T)$, cells of $F$ are already covered from the preceding row and cannot be used again. Choose horizontal edges in the current row or edges to the next row, using the same four directions and periodic columns. Each remaining cell of the current row must be covered once, and the next row must be hit once at each column of $T$ and nowhere else. Count the possible edge sets, including multiplicities of available edges.\n\nFor every $n\\ge 0$, $a(n)=\\operatorname{tr}(M_{2n}^{2n})$. At size zero the only state is the empty subset and the zeroth power is the identity.",
+          "title": "A row transfer identity for domicule tilings on a torus",
+          "value": "This identity relates an unordered global matching to a count by row states. It requires the wrap in both directions and all multiplicities on the smallest positive board."
+        },
+        "zh": {
+          "statement": "把带标号的 $2n\\times 2n$ 方格的两对对边分别粘合。从每个格子分别向右、左下、正下、右下各取一条无向边，坐标按 $2n$ 取模。即使端点相同，不同位置或方向产生的边仍分别保留。选取若干条边，使每个格子恰好属于一条选中的边，就得到一种双格铺法。两条对角线允许交叉。记铺法数为 $a(n)$，空棋盘约定 $a(0)=1$。\n\n令 $w=2n$，用列的子集作为矩阵 $M_w$ 的行列指标。对于矩阵元 $(F,T)$，本行中列号属于 $F$ 的格子已经被上一行覆盖，不能再使用。按照上述四个方向及列的周期边界，选取本行内的水平边或通往下一行的边，使本行其余格子恰被覆盖一次，下一行恰好在 $T$ 中的各列被覆盖一次，其余列不被覆盖。矩阵元为满足条件的边集数，重边分别计数。\n\n对每个 $n\\ge 0$，都有 $a(n)=\\operatorname{tr}(M_{2n}^{2n})$。当 $n=0$ 时只有空集这一个状态，零次幂为单位矩阵。",
+          "title": "环面双格铺法的行转移矩阵恒等式",
+          "value": "这个恒等式把整张棋盘的无序匹配与按行统计的方案联系起来，要求正确处理两个方向的周期边界和最小非空棋盘上的重边。"
+        }
+      }
+    }
+  }
 }
